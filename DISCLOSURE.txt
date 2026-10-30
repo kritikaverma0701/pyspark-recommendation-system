@@ -1,3 +1,0 @@
-DISCLOSURE
-
-AI was used to build the skeleton of this code and help with debugging. This code was written entirely by hand and AI only assited in contructing what parameters should be in place for efficient data.
