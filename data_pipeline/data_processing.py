@@ -38,7 +38,7 @@ MOVIES_SCHEMA = StructType(
 )
 
 GENRES = [
-    "Action", "Adventure", "Animation", "Children", "Comedy", "Crime", "Documentary", "Drama", "Fantasy", "Film-Noir", "Horror", "IMAX", "Muscial", "Mystery", "Romance", "Sci-Fi", "Thriller", "War", "Western",
+    "Action", "Adventure", "Animation", "Children", "Comedy", "Crime", "Documentary", "Drama", "Fantasy", "Film-Noir", "Horror", "IMAX", "Musical", "Mystery", "Romance", "Sci-Fi", "Thriller", "War", "Western",
 ]
 NO_GENRE_TAG = "(no genres listed)"
 
@@ -112,8 +112,9 @@ def sample_ratings(ratings: DataFrame, n: int, seed: int = SEED, total: int | No
     total = total if total is not None else ratings.count()
     if n >= total:
         return ratings
-    fraction = min(1.0, (n / total) * 1.05)
-    return ratings.sample(withReplacement=False, fraction=fraction, seed=seed).limit(n)
+    # xxhash64, not hash(): keeps sample selection independent of the hash()-based split
+    key = F.xxhash64(F.col("userId"), F.col("movieId"), F.lit(seed))
+    return ratings.orderBy(key, "userId", "movieId").limit(n)
 
 
 def train_test_split(ratings: DataFrame, test_frac: float = 0.2, seed: int = SEED):

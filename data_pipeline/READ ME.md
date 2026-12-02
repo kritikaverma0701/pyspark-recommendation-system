@@ -31,8 +31,8 @@ EXPECTED OUTPUT
 [movies] 27,032 movies with at least one genre
 [ratings] 19,999,902 clean ratings (50.3s)
 [1M] saved to processed/1M (8.6s)
-      train_rows             800,035
-      test_rows              199,965
+      train_rows             799,560
+      test_rows              200,440
       ...
 [2M] saved to processed/2M (11.5s)
 [5M] saved to processed/5M (20.2s)
@@ -53,5 +53,5 @@ for n in [1_000_000, 2_000_000, 5_000_000]:
 TO TEST EVRYTHING IS WIRED UP
 python3 -c "from data_processing import get_spark, load_split; s=get_spark(); t,e=load_split(s,'processed',1_000_000); print(t.count(), e.count())"
 
-should print 800035 199965
+should print 799560 200440
 
