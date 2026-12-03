@@ -1,0 +1,6 @@
+.venv/
+ml-20m.zip
+ml-20m/
+data_pipeline/processed/
+__pycache__/
+.vscode/
