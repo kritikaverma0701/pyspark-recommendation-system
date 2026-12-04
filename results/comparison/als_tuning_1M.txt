@@ -1,0 +1,20 @@
+Tuning on validation data (rank x regParam):
+      rank=5   reg=0.05  rmse=1.1919  mae=0.9135  (7.4s)
+      rank=5   reg=0.1   rmse=1.097  mae=0.8481  (4.9s)
+      rank=5   reg=0.2   rmse=1.0171  mae=0.7958  (4.4s)
+      rank=5   reg=0.3   rmse=1.0056  mae=0.7953  (4.3s)
+      rank=5   reg=0.5   rmse=1.06  mae=0.8591  (4.3s)
+      rank=10  reg=0.05  rmse=1.2687  mae=0.9849  (4.6s)
+      rank=10  reg=0.1   rmse=1.1176  mae=0.8718  (6.0s)
+      rank=10  reg=0.2   rmse=1.0141  mae=0.7961  (5.2s)
+      rank=10  reg=0.3   rmse=1.0021  mae=0.7931  (4.9s)
+      rank=10  reg=0.5   rmse=1.0602  mae=0.8592  (5.2s)
+      rank=20  reg=0.05  rmse=1.2899  mae=1.0142  (5.4s)
+      rank=20  reg=0.1   rmse=1.1171  mae=0.8782  (5.5s)
+      rank=20  reg=0.2   rmse=1.0132  mae=0.7975  (5.6s)
+      rank=20  reg=0.3   rmse=1.0023  mae=0.7938  (5.4s)
+      rank=20  reg=0.5   rmse=1.0603  mae=0.8593  (5.2s)
+      best: rank=10 reg=0.3 rmse=1.0021
+ALS default  rank=10  regParam=0.1   test RMSE 1.0711  MAE 0.8313
+ALS tuned    rank=10  regParam=0.3   test RMSE 0.9829  MAE 0.7769
+For reference at 1M:  content-based RMSE 1.0353   baseline RMSE 1.0505

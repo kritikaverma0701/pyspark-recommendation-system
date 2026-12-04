@@ -33,22 +33,37 @@ def style(ax, xlabel, ylabel, title):
     ax.legend(frameon=False)
 
 
-def line_chart(column, ylabel, title, filename, limit=None):
+def line_chart(column, ylabel, title, filename, limit=None, note=None):
     """Both models on the same axes, one line each."""
     fig, ax = plt.subplots(figsize=(7, 4.5))
+    data = {model: dict(zip(*series(model, column))) for model in MODELS}
+    ymax = max(v for d in data.values() for v in d.values())
     for model in MODELS:
         x, y = series(model, column)
         ax.plot(x, y, marker="o", linewidth=2, markersize=7, color=COLORS[model], label=model)
-        for xi, yi in zip(x, y):                       # label each point with its value
+        other = [m for m in MODELS if m != model][0]
+        for xi, yi in zip(x, y):
             label = f"{yi:,.0f}" if yi >= 100 else f"{yi:.1f}"
-            near_limit = limit and yi > limit[0] * 0.9  # point close to the dashed line?
+            higher = yi >= data[other].get(xi, 0)              # is this the higher point here?
+            near_limit = limit and yi > limit[0] * 0.9          # close to the dashed line?
+            far_below_other = data[other].get(xi, 0) - yi > 0.15 * ymax   # lots of empty space above?
+            above = (higher or (yi < 0.2 * ymax and far_below_other)) and not near_limit
+            if above:
+                offset, align = (0, 9), "center"        # above the point
+            elif yi < 0.1 * ymax:
+                offset, align = (9, -3), "left"         # too close to the x-axis: put it to the right
+            else:
+                offset, align = (0, -16), "center"      # below the point
             ax.annotate(label, (xi, yi), textcoords="offset points",
-                        xytext=(0, -16 if near_limit else 9), ha="center", fontsize=9)
-    if limit:                                          # optional dashed reference line
+                        xytext=offset, ha=align, fontsize=9)
+    if limit:                                                   # optional dashed reference line
         ax.axhline(limit[0], color="#666666", linestyle="--", linewidth=1)
         ax.text(1, limit[0], f" {limit[1]}", va="bottom", fontsize=9, color="#666666")
-    ax.set_xticks([1, 2, 5])
-    ax.set_ylim(0, ax.get_ylim()[1] * 1.12)            # headroom for the labels
+    if note:                                                    # optional explanation, bottom right
+        ax.text(0.99, 0.03, note, transform=ax.transAxes, ha="right", va="bottom",
+                fontsize=8, color="#666666")
+    ax.set_xticks([1, 2, 3, 4, 5])
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.12)                     # headroom for the labels
     style(ax, "Number of ratings (millions)", ylabel, title)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT_DIR, filename), dpi=200)
@@ -61,7 +76,7 @@ def accuracy_chart():
     names = MODELS + ["Baseline (avg)"]
     sizes = sorted({int(r["size"]) for r in rows})
     width = 0.26
-    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    fig, ax = plt.subplots(figsize=(9, 4.5))
     for i, name in enumerate(names):
         _, y = series(name, "rmse")
         xs = [j + (i - 1) * width for j in range(len(sizes))]
@@ -85,5 +100,7 @@ line_chart("total_time_s", "Train + predict time (s)",
            "Total time (train + predict) vs number of ratings", "total_time_vs_ratings.png")
 line_chart("peak_heap_mb", "Peak memory (MB)",
            "Memory usage vs number of ratings", "memory_vs_ratings.png",
-           limit=(6144, "Spark memory limit (6 GB)"))
+           limit=(6144, "Spark memory limit (6 GB)"),
+           note="Content-based levels off because it hits the 6 GB limit.\n"
+                "ALS ups and downs are measurement noise (garbage collection timing).")
 accuracy_chart()
