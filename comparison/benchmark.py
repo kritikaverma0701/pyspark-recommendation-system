@@ -13,7 +13,7 @@ import als_model as als          # Jimmy's code
 import content_based as cb       # Mrinaal's code
 from pyspark.sql import functions as F
 
-SIZES = [1_000_000, 2_000_000, 5_000_000]
+SIZES = [1_000_000, 2_000_000, 3_000_000, 4_000_000, 5_000_000]
 REPEATS = 3
 OUT_DIR = os.path.join(ROOT, "results", "comparison")
 os.makedirs(OUT_DIR, exist_ok=True)
