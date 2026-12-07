@@ -1,3 +1,6 @@
+# Runs both models at every dataset size, measures time, accuracy, and memory, and saves results to CSV.
+# Built on time_both.py.
+
 import csv
 import os
 import statistics

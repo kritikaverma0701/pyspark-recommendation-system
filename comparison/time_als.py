@@ -1,3 +1,6 @@
+# Checks if ALS training time is consistent across multiple runs. 
+# For the 1M run and makes 2 runs
+
 import os 
 import sys
 import time

@@ -1,3 +1,8 @@
+# Wanted to check why ALS was performing worse than content-based on the 1M dataset.
+# Split the dataset into 3 parts:
+# test (20%), train (80%) -> sub-train (80%) and validation (20%)
+# With default settings (regParam = 0.1) ALS overfits at 1M; tuned to regParam =0.3, it wins even there.
+
 import os
 import sys
 
