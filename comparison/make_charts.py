@@ -1,3 +1,6 @@
+# Reads the results.csv file and makes charts. Built on benchmark.py.
+
+
 import csv
 import os
 

@@ -1,3 +1,6 @@
+# Prototype on 1M. Measured time, accuracy, and the baseline to compare against models. 
+# Once this worked, I created benchmarks.py with more sizes, repeats, memory, and saved the results. 
+
 import os
 import sys
 import time
