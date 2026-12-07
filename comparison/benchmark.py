@@ -17,8 +17,11 @@ import content_based as cb       # Mrinaal's code
 from pyspark.sql import functions as F
 
 SIZES = [1_000_000, 2_000_000, 3_000_000, 4_000_000, 5_000_000]
+# SIZES = [1_000_000] for demo purposes, but the full list is used for the benchmark.
 REPEATS = 3
+#REPEATS = 1 for demo purposes, but the full list is used for the benchmark.
 OUT_DIR = os.path.join(ROOT, "results", "comparison")
+#OUT_DIR = os.path.join(ROOT, "results", "demo") for demo purposes, but the full list is used for the benchmark.
 os.makedirs(OUT_DIR, exist_ok=True)
 
 spark = get_spark(app_name="compare", memory="6g")
