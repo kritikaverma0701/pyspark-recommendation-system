@@ -9,6 +9,12 @@ Genre item-kNN rating predictor, evaluated on the pipeline's train/test splits
 python3 content_based.py --processed ../data_pipeline/processed --sizes 1000000 --k 20 --lam 10
 ```
 
+To explain one prediction (the micro demo on slide 9):
+
+```
+python3 demo.py --user 122980 --movie 296 2>/dev/null
+```
+
 ## AI Disclosure
 
 AI coding agents (Claude Code and Cursor agent) were used to read the existing repo,
