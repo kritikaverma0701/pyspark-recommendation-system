@@ -181,7 +181,7 @@ results/         als/, comparison/
 
 ## AI use
 
-Bryan used Claude for the pipeline structure and debugging env problems. Mrinaal used
+Bryan used Claude for the pipeline structure and debugging env problems. Mrinaal and Jimmy used
 Claude Code and Cursor to write content_based/ and some pipeline fixes, design decisions
 were ours and the predictions were checked against a separate pandas implementation.
 Kritika used Claude as a guide for script structure and explaining concepts, typed and
